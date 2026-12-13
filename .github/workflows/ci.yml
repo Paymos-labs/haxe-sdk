@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-eval:
+    name: Haxe 4.3 Eval (--interp) & Haxelib Package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: '4.3.7'
+      - name: Verify Haxe version
+        run: haxe --version
+      - name: Run conformance & unit tests on Eval target
+        run: haxe -cp src -cp tests -main TestMain --interp
+      - name: Build deterministic Haxelib archive
+        run: python3 scripts/pack_haxelib.py
+      - name: Smoke-install archive into local Haxelib repo
+        run: |
+          haxelib newrepo
+          haxelib install dist/paymos-1.0.0.zip --always
+          haxelib list
+          haxe -lib paymos -cp tests -main TestMain --interp
+
+  test-js:
+    name: Haxe 4.3 JS Target (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: '4.3.7'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Compile test suite to JavaScript
+        run: haxe -cp src -cp tests -main TestMain -js dist/test.js
+      - name: Run compiled JS tests on Node.js
+        run: node dist/test.js
+      - name: Compile and run test suite with -D nodejs
+        run: |
+          haxe -cp src -cp tests -main TestMain -D nodejs -js dist/test-node.js
+          node dist/test-node.js

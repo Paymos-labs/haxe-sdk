@@ -1,0 +1,8 @@
+dist/
+*.zip
+.haxelib/
+bin/
+export/
+obj/
+.DS_Store
+Thumbs.db

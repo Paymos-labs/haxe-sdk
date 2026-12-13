@@ -1,0 +1,24 @@
+{
+  "name": "paymos",
+  "url": "https://paymos.io/docs/server-sdks",
+  "license": "MIT",
+  "tags": [
+    "payments",
+    "crypto",
+    "stablecoins",
+    "usdt",
+    "usdc",
+    "webhooks",
+    "sdk",
+    "api",
+    "cross"
+  ],
+  "description": "Official Paymos Merchant API v1 SDK for Haxe — accept USDT, USDC, USD1, DAI, and gold-backed XAUT across 13 networks with canonical HMAC-SHA256 signing and webhook verification.",
+  "version": "1.0.0",
+  "classPath": "src",
+  "releasenote": "Initial 1.0.0 release with Merchant API v1 client, canonical HMAC-SHA256 signing, webhook verification, and conformance tests.",
+  "contributors": [
+    "paymoslabs"
+  ],
+  "dependencies": {}
+}
